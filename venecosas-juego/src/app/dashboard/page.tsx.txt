@@ -1,0 +1,128 @@
+import Link from "next/link";
+import { allCategories, sampleUser } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Lock, Play, Gift, BookOpen } from "lucide-react";
+import { MorocotaCoin } from "@/components/icons";
+import { cn } from "@/lib/utils";
+
+export default function DashboardPage() {
+
+  const lastCompletedIndex = allCategories.findIndex(cat => sampleUser.completedCategories.includes(cat.id));
+  const nextCategoryIndex = lastCompletedIndex + 1;
+
+  const userCategories = allCategories.map((cat, index) => ({
+    ...cat,
+    isUnlocked: index <= nextCategoryIndex || cat.costToUnlock === 0,
+    isCompleted: sampleUser.completedCategories.includes(cat.id),
+  })).filter(cat => cat.isUnlocked);
+
+  return (
+    <div className="container mx-auto">
+      <div className="mb-8 text-center">
+        <h1 className="text-4xl font-headline text-foreground">
+          Bienvenido, {sampleUser.name}!
+        </h1>
+        <p className="text-muted-foreground mt-2 text-lg">
+          Elige una categoría para seguir jugando y ganar morocotas.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+        {userCategories.map((category) => (
+          <Card
+            key={category.id}
+            className={cn(
+              "flex flex-col transform hover:-translate-y-1 transition-transform duration-300 shadow-lg",
+              !category.isUnlocked && "bg-muted/50 opacity-50",
+              category.isCompleted && "border-green-500"
+            )}
+          >
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                  <category.icon className="w-10 h-10 mb-4 text-primary" data-ai-hint={category.aiHint} />
+                  {category.isCompleted && <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-500">Completado</Badge>}
+              </div>
+              <CardTitle className="font-headline">{category.name}</CardTitle>
+              <CardDescription>{category.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <p className="text-sm text-muted-foreground">{category.questionsCount} preguntas</p>
+            </CardContent>
+            <CardFooter>
+              {category.isUnlocked ? (
+                <Button asChild className="w-full font-bold">
+                  <Link href={`/dashboard/quiz/${category.id}`}>
+                    {category.isCompleted ? "Jugar de nuevo" : "Jugar"}
+                    <Play className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
+              ) : (
+                <Button disabled className="w-full font-bold">
+                  <Lock className="mr-2 w-4 h-4" />
+                  <span>Bloqueado</span>
+                </Button>
+              )}
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+          <Card className="bg-card/80 backdrop-blur-sm border-secondary shadow-lg">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 font-headline">
+                <Gift className="text-secondary"/>
+                Repaso de Memoria
+              </CardTitle>
+              <CardDescription>
+                Usa 45 Morocotas para repasar preguntas y ganar más.
+              </CardDescription>
+            </CardHeader>
+            <CardFooter>
+              <Button variant="secondary">
+                <MorocotaCoin className="w-5 h-5 mr-2" />
+                Intercambiar por 45 Morocotas
+              </Button>
+            </CardFooter>
+          </Card>
+          <Card className="bg-card/80 backdrop-blur-sm border-primary shadow-lg">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 font-headline">
+                <BookOpen className="text-primary"/>
+                Álbum de Cartas
+              </CardTitle>
+              <CardDescription>
+                Colecciona cartas de las categorías del juego.
+              </CardDescription>
+            </CardHeader>
+             <CardContent>
+               <div className="flex flex-col gap-2">
+                 <div className="flex gap-2">
+                  <Button size="sm">
+                    <MorocotaCoin className="w-4 h-4 mr-1" />
+                    Reclamar (75)
+                  </Button>
+                  <Button size="sm">
+                    <MorocotaCoin className="w-4 h-4 mr-1" />
+                    Comprar 2 (50)
+                  </Button>
+                 </div>
+                  <p className="text-xs text-muted-foreground">
+                      Reglas: 2 repetidas por 1 nueva. Vende 1 repetida por 35 morocotas.
+                  </p>
+               </div>
+             </CardContent>
+          </Card>
+      </div>
+    </div>
+  );
+}

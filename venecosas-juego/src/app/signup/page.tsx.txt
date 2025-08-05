@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { VenecosasLogo } from "@/components/icons";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export default function SignupPage() {
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-background p-4">
+      <Card className="mx-auto max-w-sm w-full shadow-2xl">
+        <CardHeader className="text-center">
+            <div className="flex justify-center items-center gap-2 mb-2">
+                <VenecosasLogo className="w-24 h-24" />
+            </div>
+          <CardTitle className="text-2xl font-headline">Regístrate</CardTitle>
+          <CardDescription>
+            Crea tu cuenta para empezar a jugar
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="name">Nombre</Label>
+              <Input id="name" placeholder="Escribe tu nombre" required />
+            </div>
+            <Button type="submit" className="w-full" asChild>
+                <Link href="/dashboard">Crear cuenta de invitado</Link>
+            </Button>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">
+                  O regístrate con
+                </span>
+              </div>
+            </div>
+            <Button variant="outline" className="w-full" asChild>
+                <Link href="/dashboard">Sign up with Google</Link>
+            </Button>
+          </div>
+          <div className="mt-4 text-center text-sm">
+            ¿Ya tienes una cuenta?{" "}
+            <Link href="/" className="underline font-bold">
+              Inicia sesión
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

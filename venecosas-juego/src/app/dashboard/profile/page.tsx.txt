@@ -1,0 +1,68 @@
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { allTrophies, sampleUser } from "@/lib/data";
+import { Edit } from "lucide-react";
+import { MorocotaCoin } from "@/components/icons";
+
+export default function ProfilePage() {
+  const userTrophies = allTrophies.filter((trophy) =>
+    sampleUser.trophies.includes(trophy.id)
+  );
+
+  return (
+    <div className="container mx-auto">
+      <Card className="mb-8">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Avatar className="h-20 w-20 border-2 border-primary">
+              <AvatarImage src={sampleUser.avatarUrl} alt={sampleUser.name} data-ai-hint="user avatar" />
+              <AvatarFallback className="text-3xl">
+                {sampleUser.name.charAt(0)}
+              </AvatarFallback>
+            </Avatar>
+            <div>
+              <CardTitle className="text-3xl font-headline">
+                {sampleUser.name}
+              </CardTitle>
+              <CardDescription>{sampleUser.email}</CardDescription>
+              <div className="flex items-center gap-2 mt-2">
+                <MorocotaCoin className="w-6 h-6 text-accent" />
+                <span className="text-xl font-bold">{sampleUser.morocotas} Morocotas</span>
+              </div>
+            </div>
+          </div>
+          <Button variant="outline" size="icon">
+            <Edit className="h-4 w-4" />
+            <span className="sr-only">Edit Profile</span>
+          </Button>
+        </CardHeader>
+      </Card>
+
+      <h2 className="text-2xl font-headline mb-4">Trofeos Ganados</h2>
+      {userTrophies.length > 0 ? (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {userTrophies.map((trophy) => (
+            <Card key={trophy.id} className="text-center p-4 flex flex-col items-center justify-center aspect-square shadow-lg transform hover:scale-105 transition-transform duration-300">
+              <trophy.icon className="w-16 h-16 text-accent mb-2" data-ai-hint={trophy.aiHint} />
+              <h3 className="font-bold text-lg">{trophy.name}</h3>
+              <p className="text-muted-foreground text-sm">{trophy.description}</p>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <Card className="text-center p-10">
+          <p className="text-muted-foreground">
+            Aún no has ganado ningún trofeo. ¡Sigue jugando!
+          </p>
+        </Card>
+      )}
+    </div>
+  );
+}
